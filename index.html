@@ -9,34 +9,64 @@
   <body>
     <div class="page">
       <div class="border-page">
-        <div class="puts">
-          <p>First Name</p>
-          <input type="text" placeholder="First Name" />
-        </div>
-        <div class="puts">
-          <p>last Name</p>
-          <input type="text" placeholder="Last Name" />
-        </div>
-        <div class="puts">
-          <p>email</p>
-          <input type="text" placeholder="email" />
-        </div>
-        <div class="puts">
-          <p>passowrd</p>
-          <input type="text" placeholder="!@#$%7568" />
-        </div>
-        <div class="puts">
-          <p>confirme passowrd</p>
-          <input type="text" placeholder="!@#$%7568" />
-        </div>
-        <div class="puts">
-          <p>Phone Number</p>
-          <input type="text" placeholder="123456789" />
-        </div>
-          <a href="./thankpage.html"> <button class="button">Submite </button></a>
-      </div>
+
+        <form id="myForm" novalidate>
+
+          <div class="puts">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" placeholder="First Name" />
+            <span class="error"></span>
+          </div>
+
+          <div class="puts">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" placeholder="Last Name" />
+            <span class="error"></span>
+          </div>
+
+          <div class="puts">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="example@gmail.com" />
+            <span class="error"></span>
+          </div>
+
+          <div class="puts">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              placeholder="Enter password"
+            />
+            <span class="error"></span>
+          </div>
+
+          <div class="puts">
+            <label for="confirmPassword">Confirm Password</label>
+            <input
+              type="password"
+              id="confirmPassword"
+              placeholder="Confirm password"
+            />
+            <span class="error"></span>
+          </div>
+
+          <div class="puts">
+            <label for="phone">Phone Number</label>
+            <input
+              type="tel"
+              id="phone"
+              placeholder="123456789"
+            />
+            <span class="error"></span>
+          </div>
+
+          <button class="button" type="submit">Submit</button>
+
+        </form>
 
       </div>
+    </div>
+
 
     <script src="./Js/script.js"></script>
   </body>
