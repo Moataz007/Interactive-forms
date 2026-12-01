@@ -1,3 +1,4 @@
+
 const form = document.getElementById("myForm");
 const firstName = document.getElementById("firstName");
 const lastName = document.getElementById("lastName");
@@ -20,125 +21,110 @@ function validateInput(input) {
   const value = input.value.trim();
   const error = input.nextElementSibling;
 
-  // First Name & Last Name
-  if (input === firstName || input === lastName) {
+  let message = "";
+
+  // First Name
+  if (input === firstName) {
     if (value === "") {
-      error.textContent = "This field is required";
-      return false;
+      message = "First name is required";
+    } else if (value.length < 2) {
+      message = "At least 2 characters";
+    } else if (!/^[a-zA-Z\s'-]+$/.test(value)) {
+      message = "Letters only";
     }
+  }
 
-    if (!/^[a-zA-Z\s'-]+$/.test(value)) {
-      error.textContent = "Only letters are allowed";
-      return false;
-    }
-
-    if (value.length < 2) {
-      error.textContent = "Must be at least 2 characters";
-      return false;
+  // Last Name
+  else if (input === lastName) {
+    if (value === "") {
+      message = "Last name is required";
+    } else if (value.length < 2) {
+      message = "At least 2 characters";
+    } else if (!/^[a-zA-Z\s'-]+$/.test(value)) {
+      message = "Letters only";
     }
   }
 
   // Email
-  if (input === email) {
+  else if (input === email) {
     if (value === "") {
-      error.textContent = "Email is required";
-      return false;
-    }
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-      error.textContent = "Enter a valid email address";
-      return false;
+      message = "Email is required";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+      message = "Enter a valid email";
     }
   }
 
   // Password
-  if (input === password) {
+  else if (input === password) {
     if (value === "") {
-      error.textContent = "Password is required";
-      return false;
-    }
-
-    if (value.length < 8) {
-      error.textContent = "Password must be at least 8 characters";
-      return false;
-    }
-
-    if (!/[A-Z]/.test(value)) {
-      error.textContent = "Must contain at least one uppercase letter";
-      return false;
-    }
-
-    if (!/[a-z]/.test(value)) {
-      error.textContent = "Must contain at least one lowercase letter";
-      return false;
-    }
-
-    if (!/[0-9]/.test(value)) {
-      error.textContent = "Must contain at least one number";
-      return false;
-    }
-
-    if (!/[^A-Za-z0-9]/.test(value)) {
-      error.textContent = "Must contain at least one special character";
-      return false;
+      message = "Password is required";
+    } else if (value.length < 8) {
+      message = "At least 8 characters";
+    } else if (!/[A-Z]/.test(value)) {
+      message = "Add an uppercase letter";
+    } else if (!/[a-z]/.test(value)) {
+      message = "Add a lowercase letter";
+    } else if (!/[0-9]/.test(value)) {
+      message = "Add a number";
+    } else if (!/[^A-Za-z0-9]/.test(value)) {
+      message = "Add a special character";
     }
   }
 
   // Confirm Password
-  if (input === confirmPassword) {
+  else if (input === confirmPassword) {
     if (value === "") {
-      error.textContent = "Please confirm your password";
-      return false;
-    }
-
-    if (value !== password.value) {
-      error.textContent = "Passwords do not match";
-      return false;
+      message = "Confirm your password";
+    } else if (value !== password.value) {
+      message = "Passwords do not match";
     }
   }
 
   // Phone Number
-  if (input === phone) {
+  else if (input === phone) {
     if (value === "") {
-      error.textContent = "Phone number is required";
-      return false;
-    }
-
-    if (!/^\+?\d{7,15}$/.test(value)) {
-      error.textContent = "Enter a valid phone number";
-      return false;
+      message = "Phone number is required";
+    } else if (!/^\+?\d{7,15}$/.test(value)) {
+      message = "Enter a valid phone number";
     }
   }
 
-  // If everything is correct
-  error.textContent = "";
-  return true;
+  // Show error message
+  error.textContent = message;
+
+  // Input styling
+  if (message !== "") {
+    input.classList.remove("valid");
+    input.classList.add("invalid");
+
+    return false;
+  } else {
+    input.classList.remove("invalid");
+    input.classList.add("valid");
+
+    return true;
+  }
 }
 
-// When user leaves an input
-inputs.forEach((input) => {
-  input.addEventListener("blur", () => {
-    validateInput(input);
-  });
-});
-
-// When user starts correcting an input
+// Live validation while typing
 inputs.forEach((input) => {
   input.addEventListener("input", () => {
-    if (input.value.trim() !== "") {
-      validateInput(input);
-    } else {
-      input.nextElementSibling.textContent = "";
-    }
+    validateInput(input);
 
-    // Check confirm password again if password changes
     if (input === password && confirmPassword.value !== "") {
       validateInput(confirmPassword);
     }
   });
 });
 
-// When user clicks Submit
+// Validate when leaving the input
+inputs.forEach((input) => {
+  input.addEventListener("blur", () => {
+    validateInput(input);
+  });
+});
+
+// Submit
 form.addEventListener("submit", (e) => {
   e.preventDefault();
 
